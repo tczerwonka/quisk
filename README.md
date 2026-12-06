@@ -10,3 +10,5 @@ I wrote Quisk back in 2008, and I have been maintaining it ever since.
 For questions and support, please visit the group https://groups.io/g/n2adr-sdr.
 
 For more information see https://james.ahlstrom.name/quisk.
+
+# SDR1000 additions
