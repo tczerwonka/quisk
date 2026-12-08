@@ -3,7 +3,7 @@
 Open-source firmware (`sdr1k_fx2.c`) and custom Quisk hardware control module (`quisk_hardware.py`) for operating a FlexRadio SDR-1000 (with RFE board and internal 200 MHz Valpey-Fisher oscillator) on Linux using a Cypress FX2LP (`CY7C68013A-56PVXC`) USB-to-DE25 adapter.
 
 Hardware build notes, schematics, and background documentation are available on the project page:
-https://pages.cs.wisc.edu/\~timc/e/sdr1k-usb/index.html
+https://pages.cs.wisc.edu/~timc/e/sdr1k-usb/index.html
 
 ## Repository Contents
 
@@ -17,19 +17,19 @@ https://pages.cs.wisc.edu/\~timc/e/sdr1k-usb/index.html
 
 The adapter replicates the original FlexRadio `CY7C64713-56LFXC` USB interface pinout:
 
-| DE-25 Pin | FX2LP Pin | Signal | Notes | 
-| ----- | ----- | ----- | ----- | 
-| 1 | `PB0` | `C0` | Parallel control bit 0 (hardware inverted) | 
-| 2 - 9 | `PA0` - `PA7` | `D0` - `D7` | 8-bit parallel data bus | 
-| 10 | `PD4` | Status | 2.2 kOhm pull-up to 3.3 V | 
-| 11 | `PD5` | Status | 2.2 kOhm pull-up to 3.3 V | 
-| 12 | `PD6` | TX / Status | Leave unpopulated (do not install a 2.2 kOhm pull-up on `CY7C68013A`) | 
-| 13 | `PD7` | Status | 2.2 kOhm pull-up to 3.3 V | 
-| 14 | `PB1` | `C1` | Parallel control bit 1 (hardware inverted) | 
-| 15 | `PB2` | Status | 2.2 kOhm pull-up to 3.3 V (`PA_DATA` / status input) | 
-| 16 | `PB3` | `C2` | Parallel control bit 2 | 
-| 17 | `PB4` | `C3` | Parallel control bit 3 (hardware inverted) | 
-| 18 - 25 | `GND` | Ground | Signal ground | 
+| DE-25 Pin | FX2LP Pin | Signal | Notes |
+| ----- | ----- | ----- | ----- |
+| 1 | `PB0` | `C0` | Parallel control bit 0 (hardware inverted) |
+| 2 - 9 | `PA0` - `PA7` | `D0` - `D7` | 8-bit parallel data bus |
+| 10 | `PD4` | Status | 2.2 kOhm pull-up to 3.3 V |
+| 11 | `PD5` | Status | 2.2 kOhm pull-up to 3.3 V |
+| 12 | `PD6` | TX / Status | Leave unpopulated (do not install a 2.2 kOhm pull-up on `CY7C68013A`) |
+| 13 | `PD7` | Status | 2.2 kOhm pull-up to 3.3 V |
+| 14 | `PB1` | `C1` | Parallel control bit 1 (hardware inverted) |
+| 15 | `PB2` | Status | 2.2 kOhm pull-up to 3.3 V (`PA_DATA` / status input) |
+| 16 | `PB3` | `C2` | Parallel control bit 2 |
+| 17 | `PB4` | `C3` | Parallel control bit 3 (hardware inverted) |
+| 18 - 25 | `GND` | Ground | Signal ground |
 
 ## Build and Setup (Ubuntu 26)
 
@@ -49,14 +49,14 @@ The adapter replicates the original FlexRadio `CY7C64713-56LFXC` USB interface p
 
 `sdr1k_fx2.c` implements vendor request `VRQ_SDR1K_CTL` (`0x0D`) on `EP0`:
 
-| `bmRequestType` | `wValueL` | Subcommand | Parameters | 
-| ----- | ----- | ----- | ----- | 
-| `0x40` (OUT) | `0x01` | `SUBCMD_DDS_RESET` | Pulses AD9854 `RESET` via `PIO_IC8` (`0x03`) | 
-| `0x40` (OUT) | `0x02` | `SUBCMD_WRITE_REG` | `wValueH`: `0x01` = `PIO_IC3` (`0x0A`), `0x02` = `PIO_IC1` (`0x09`); `wIndexL`: data byte | 
-| `0x40` (OUT) | `0x04` | `SUBCMD_DDS_WRITE` | `wValueH`: AD9854 register (`0x00`-`0x3F`); `wIndexL`: data byte | 
-| `0x40` (OUT) | `0x05` | `SUBCMD_SR_LOAD` | `wValueH`: RFE 74HC139 address (`0x08`, `0x18`, `0x10`, `0x00`); `wIndexL`: shift-register byte | 
-| `0xC0` (IN) | `0x06` | `SUBCMD_READ_STATUS` | Returns 1 byte (`IOD[7:4]` and `PB2`) | 
-| `0xC0` (IN) | `0x07` | `SUBCMD_READ_VERSION` | Returns 8-byte ASCII string `"2026SDR1"` | 
+| `bmRequestType` | `wValueL` | Subcommand | Parameters |
+| ----- | ----- | ----- | ----- |
+| `0x40` (OUT) | `0x01` | `SUBCMD_DDS_RESET` | Pulses AD9854 `RESET` via `PIO_IC8` (`0x03`) |
+| `0x40` (OUT) | `0x02` | `SUBCMD_WRITE_REG` | `wValueH`: `0x01` = `PIO_IC3` (`0x0A`), `0x02` = `PIO_IC1` (`0x09`); `wIndexL`: data byte |
+| `0x40` (OUT) | `0x04` | `SUBCMD_DDS_WRITE` | `wValueH`: AD9854 register (`0x00`-`0x3F`); `wIndexL`: data byte |
+| `0x40` (OUT) | `0x05` | `SUBCMD_SR_LOAD` | `wValueH`: RFE 74HC139 address (`0x08`, `0x18`, `0x10`, `0x00`); `wIndexL`: shift-register byte |
+| `0xC0` (IN) | `0x06` | `SUBCMD_READ_STATUS` | Returns 1 byte (`IOD[7:4]` and `PB2`) |
+| `0xC0` (IN) | `0x07` | `SUBCMD_READ_VERSION` | Returns 8-byte ASCII string `"2026SDR1"` |
 
 ## Technical Notes
 
@@ -67,3 +67,7 @@ The adapter replicates the original FlexRadio `CY7C64713-56LFXC` USB interface p
 * **Preamp Gain Relay Polarity:** Bit 7 (`0x80`) of `PIO_IC3` (`0x0A`) selects normal gain when set (`1` = Med/High) and attenuated gain when cleared (`0` = Off/Low).
 
 * **Standalone Testing:** Run `test_sdr1k_usb.py` (with Quisk closed) to verify USB enumeration, version readout, latch writes, RFE shift-register loads, and DDS tuning word transfers.
+
+## Acknowledgments and Licensing
+
+The PIO latch addresses, RFE 74HC595 shift-register bit assignments, band-pass/low-pass filter mappings, and AD9854 DDS initialization constants in this project were derived from FlexRadio Systems' PowerSDR `hardware_v2.cs` (Copyright 2003-2013 FlexRadio Systems, licensed under the GNU General Public License v2 or later). In accordance with those terms, this software is distributed under the GNU General Public License v2 (or later).
