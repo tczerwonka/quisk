@@ -3,7 +3,7 @@
 Open-source firmware (`sdr1k_fx2.c`) and custom Quisk hardware control module (`quisk_hardware.py`) for operating a FlexRadio SDR-1000 (with RFE board and internal 200 MHz Valpey-Fisher oscillator) on Linux using a Cypress FX2LP (`CY7C68013A-56PVXC`) USB-to-DE25 adapter.
 
 Hardware build notes, schematics, and background documentation are available on the project page:
-https://pages.cs.wisc.edu/~timc/e/sdr1k-usb/index.html
+https://pages.cs.wisc.edu/~timc/e/sdr1k-usb/
 
 ## Repository Contents
 
@@ -36,6 +36,9 @@ The adapter replicates the original FlexRadio `CY7C64713-56LFXC` USB interface p
 1. **Prerequisites:** Install `sdcc`, `fxload`, `python3-usb` (`pyusb`), and `quisk`, and add `udev` permissions (`MODE="0666"`) for USB VID/PIDs `04b4:1004`, `fffe:0007`, and `16c0:06e0`.
 
 2. **Stage 1 Firmware (One-Time EEPROM / VID-PID Setup):** Use `fxload` with `Vend_Ax.hex` and `ozyfw-sdr1k.hex` to configure the `CY7C68013A` USB descriptors and enumerate as `16c0:06e0`.
+
+See: https://pages.cs.wisc.edu/~timc/e/sdr1k-usb/
+
 
 3. **Compile Stage 2 Firmware (`sdr1k_fx2.hex`):** Compile `sdr1k_fx2.c` and copy the Intel HEX output to `sdr1k_fx2.hex`:
 
