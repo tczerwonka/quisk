@@ -1,5 +1,0 @@
-cp 90-sdr1000.rules /etc/udev/rules.d/
-
-sudo udevadm control --reload-rules && sudo udevadm trigger
-
-sdcc -mmcs51 --code-size 0x2000 --xram-loc 0x2000 sdr1k_fx2.c -o sdr1k_fx2.ihx && cp sdr1k_fx2.ihx sdr1k_fx2.hex
